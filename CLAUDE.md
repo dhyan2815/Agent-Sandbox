@@ -29,6 +29,11 @@ The repository currently contains no source files. When code is added, consider 
 - **Host and tools:** `hyper-rag doctor [--hosted]` checks settings before a deploy (runbook: `hyper-rag/docs/DEPLOY.md`); `hyper-rag mcp` serves the MCP tools (`pip install -e ".[mcp]"`); `HYPER_RAG_DEMO_MODE=1` shows the Explore tab. New endpoints: `/collections/{c}/check`, `/export`, `/search`; `/health`, `/ready`.
 - Design choices are logged in `hyper-rag/docs/DECISIONS.md`; never commit `hyper-rag/data/` or `.env` or `hyper-rag/web/dist/`.
 
+## site/ (GitHub Pages website)
+- Live at https://dhyan2815.github.io/Agent-Sandbox/. A snapshot of the repo's content, encrypted behind a PIN; see `site/README.md`.
+- **Build and check**: `SITE_PIN=.... node site/build.mjs && SITE_PIN=.... node site/check.mjs` (Node 22+, no packages), then commit `site/public/`. Pushing to main deploys it.
+- Never commit the PIN. Edit `site/src/`, not `site/public/`.
+
 ## Repository‑Specific Rules
 - No `.cursor` or Copilot rule files are present. When such files are added, summarize the most important directives here.
 - The `README.md` file clarifies that this repository is an experimental playground for CLI tools and AI agents, focusing on Claude Code, Gemini CLI, and n8n.

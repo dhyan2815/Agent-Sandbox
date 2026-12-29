@@ -10,6 +10,8 @@
   <img src="https://img.shields.io/badge/Status-Experimental-orange?style=flat-square" alt="Status">
 </p>
 
+**Website:** <https://dhyan2815.github.io/Agent-Sandbox/> (PIN protected, source in [`site/`](site/README.md))
+
 ## What is This?
 
 A structured playground for experimenting with AI agents and CLI automation tools. Built for rapid prototyping, content generation, machine learning practice, and workflow automation using Claude Code, Gemini CLI, Codex CLI, and n8n.
