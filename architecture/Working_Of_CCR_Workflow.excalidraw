@@ -326,9 +326,9 @@
       "id": "_0ulQxBtKx6KUTbv6SC1N",
       "type": "text",
       "x": -5313.033279055235,
-      "y": -1682.9624479256236,
+      "y": -1697.9624479256236,
       "width": 460,
-      "height": 150,
+      "height": 168.75,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -350,7 +350,7 @@
       "link": null,
       "locked": false,
       "text": "Reads settings.local.json\n\nmodel: \"claude-sonnet-4-5\" \n(cosmetic label only)\n\nANTHROPIC_BASE_URL: \nhttp://127.0.0.1:3456 ← KEY OVERRIDE\n\nANTHROPIC_API_KEY: \"dummy\" (never used)",
-      "fontSize": 16,
+      "fontSize": 15,
       "fontFamily": 3,
       "textAlign": "left",
       "verticalAlign": "top",
@@ -1985,10 +1985,10 @@
     {
       "id": "DLPOG6Jb-FgqF3o97heNE",
       "type": "arrow",
-      "x": -5569.414578982734,
-      "y": -549.5651186747361,
-      "width": 0.9376145924343291,
-      "height": 308.40147814940474,
+      "x": -5396.154818604931,
+      "y": -657.6118856809059,
+      "width": 172.32214578536878,
+      "height": 200.35471114323502,
       "angle": 0,
       "strokeColor": "#2f9e44",
       "backgroundColor": "transparent",
@@ -2000,9 +2000,7 @@
       "groupIds": [],
       "frameId": null,
       "index": "b3p",
-      "roundness": {
-        "type": 2
-      },
+      "roundness": null,
       "seed": 130150189,
       "version": 855,
       "versionNonce": 1039851725,
@@ -2017,8 +2015,12 @@
           0
         ],
         [
-          0.9376145924343291,
-          -308.40147814940474
+          -172.32214578536878,
+          0
+        ],
+        [
+          -172.32214578536878,
+          -200.35471114323502
         ]
       ],
       "lastCommittedPoint": null,
