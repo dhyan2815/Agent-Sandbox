@@ -6,6 +6,9 @@ import { href } from '@/lib/shared';
 import { view } from '@/lib/store';
 import ThemeButton from './ThemeButton';
 
+// which way the next page slides in from
+const slide = (dir: number) => document.documentElement.style.setProperty('--dir', String(dir));
+
 /** Prev and Next through whatever the wall was showing */
 export default function StepNav({ current }: { current: string }) {
   const router = useRouter();
@@ -17,6 +20,7 @@ export default function StepNav({ current }: { current: string }) {
     around.forEach((p) => p && router.prefetch(href(p)));
     const key = (e: KeyboardEvent) => {
       const to = e.key === 'ArrowLeft' ? around[0] : e.key === 'ArrowRight' ? around[1] : e.key === 'Escape' ? '' : undefined;
+      if (e.key.startsWith('Arrow') && to) slide(e.key === 'ArrowRight' ? 1 : -1);
       if (to !== undefined) router.push(to ? href(to) : '/');
     };
     addEventListener('keydown', key);
@@ -24,8 +28,8 @@ export default function StepNav({ current }: { current: string }) {
   }, [current, router]);
   return (
     <nav className="bar">
-      {prev ? <Link className="tool" href={href(prev)}>Prev</Link> : null}
-      {next ? <Link className="tool" href={href(next)}>Next</Link> : null}
+      {prev ? <Link className="tool" href={href(prev)} onClick={() => slide(-1)}>Prev</Link> : null}
+      {next ? <Link className="tool" href={href(next)} onClick={() => slide(1)}>Next</Link> : null}
       <span>{current}</span>
       <ThemeButton />
       <Link className="tool" href="/">Close</Link>

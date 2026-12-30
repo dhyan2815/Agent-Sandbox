@@ -1,10 +1,12 @@
 'use client';
 import Link, { useLinkStatus } from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useDeferredValue, useEffect, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react';
 import type { Card } from '@/lib/items';
 import { COLORS, KINDS, PALETTE, day, href, inkOn } from '@/lib/shared';
 import { view } from '@/lib/store';
+import { EASE, calm, rise } from '@/lib/motion';
+import Pit from './Pit';
 import ThemeButton from './ThemeButton';
 
 const byName = (a: Card, b: Card) => a.name.localeCompare(b.name);
@@ -30,6 +32,51 @@ export default function Wall({ cards }: { cards: Card[] }) {
   const [full, setFull] = useState<string[] | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const q = useDeferredValue(s.q.trim().toLowerCase());
+
+  // cards glide from where they were to where they are now; new ones rise in
+  const wall = useRef<HTMLElement>(null);
+  const was = useRef(new Map<string, [number, number]>());
+  const layout = useRef('');
+  useLayoutEffect(() => {
+    const els = [...wall.current!.children] as HTMLElement[];
+    const key = els.map((e) => e.dataset.id).join() + s.list;
+    if (key === layout.current) return;
+    const first = !layout.current;
+    const swapped = !first && layout.current.endsWith(String(!s.list));
+    layout.current = key;
+    const old = was.current;
+    was.current = new Map(els.map((e) => [e.dataset.id!, [e.offsetLeft, e.offsetTop]]));
+    const seen = els.filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    if (first) {
+      if (sessionStorage.unlocked) { delete sessionStorage.unlocked; rise(seen.slice(0, 40), 0, 46, 22); }
+    } else if (swapped) rise(seen, s.list ? -10 : 0, s.list ? 0 : 14, 6);
+    else if (!calm()) for (const e of seen) {
+      const from = old.get(e.dataset.id!);
+      const [x, y] = was.current.get(e.dataset.id!)!;
+      if (!from) rise([e]);
+      else if (from[0] !== x || from[1] !== y) e.animate([{ transform: `translate(${from[0] - x}px,${from[1] - y}px)` }, {}], { duration: 350, easing: EASE });
+    }
+  });
+
+  const subs = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (s.kind === 'skills' && subs.current) rise([...subs.current.children].slice(0, 14), 0, -8, 18); }, [s.kind]);
+
+  /** on hover, a drawing draws itself and the lines inside a card scroll past */
+  const enter = (e: React.PointerEvent<HTMLElement>, d: Card) => {
+    router.prefetch(href(d.path));
+    const img = e.currentTarget.querySelector('img');
+    if (img && d.thumb) img.src = d.thumb + '#go';
+    const roll = e.currentTarget.querySelector<HTMLElement>('.roll');
+    if (roll) {
+      const y = Math.min(0, roll.parentElement!.clientHeight - roll.scrollHeight);
+      roll.style.setProperty('--y', y + 'px');
+      roll.style.setProperty('--d', Math.max(2.5, -y / 38) + 's');
+    }
+  };
+  const leave = (e: React.PointerEvent<HTMLElement>, d: Card) => {
+    const img = e.currentTarget.querySelector('img');
+    if (img && d.thumb) img.src = d.thumb;
+  };
 
   const loadText = () => {
     if (!full) fetch('/search.json').then((r) => r.json()).then(setFull, () => {});
@@ -89,27 +136,31 @@ export default function Wall({ cards }: { cards: Card[] }) {
           {Object.entries(KINDS).map(([k, l]) => chip(l, count((d) => d.kind === k), s.kind === k, () => set({ kind: k, group: '' })))}
         </div>
         {s.kind === 'skills' && (
-          <div className="chips sub">
+          <div ref={subs} className="chips sub">
             {groups.map((g, i) => chip(g, count((d) => d.group === g), s.group === g, () => set({ group: s.group === g ? '' : g }), PALETTE[i % PALETTE.length]))}
           </div>
         )}
       </header>
       {!shown.length && <p id="none">Nothing matches &quot;{s.q}&quot;.</p>}
-      <main className={s.list ? 'list' : 'wall'}>
+      <main ref={wall} className={s.list ? 'list' : 'wall'}>
         {shown.map((d) => (
-          <Link key={d.id} href={href(d.path)} prefetch={false} onPointerEnter={() => router.prefetch(href(d.path))} onPointerDown={() => router.prefetch(href(d.path))}
-            className="card" style={{ '--c': color(d), '--k': d.kind === 'notebooks' ? '#dff5ea' : '#17181a' } as React.CSSProperties}>
-            {d.fresh && <span className="new">New</span>}
-            {!s.list && d.thumb && <span className="pic"><img src={d.thumb} alt="" loading="lazy" decoding="async" /></span>}
-            {!s.list && d.colors?.length ? <span className="sw">{d.colors.map((c) => <i key={c} style={{ background: c, color: inkOn(c) }} />)}</span> : null}
-            {s.list && <i className="dot" />}
-            <strong>{mark(d.name)}</strong>
-            {!s.list && <span className="desc">{d.desc}</span>}
-            <small>{s.list ? day(d.when) : KINDS[d.kind]}</small>
-            <Busy />
-          </Link>
+          <ViewTransition key={d.id} name={`item-${d.id}`} share="sheet" default="none">
+            <Link data-id={d.id} href={href(d.path)} prefetch={false} onPointerEnter={(e) => enter(e, d)} onPointerLeave={(e) => leave(e, d)} onPointerDown={() => router.prefetch(href(d.path))}
+              className={d.lines?.length ? 'card roller' : 'card'} style={{ '--c': color(d), '--k': d.kind === 'notebooks' ? '#dff5ea' : '#17181a' } as React.CSSProperties}>
+              {d.fresh && <span className="new">New</span>}
+              {!s.list && d.thumb && <span className="pic"><img src={d.thumb} alt="" loading="lazy" decoding="async" /></span>}
+              {!s.list && d.colors?.length ? <span className="sw">{d.colors.map((c) => <i key={c} style={{ background: c, color: inkOn(c) }}><span>{c}</span></i>)}</span> : null}
+              {s.list && <i className="dot" />}
+              <strong>{mark(d.name)}</strong>
+              {!s.list && <span className="desc">{d.desc}</span>}
+              {!s.list && d.lines?.length ? <span className={d.kind === 'notebooks' ? 'peek code' : 'peek'}><span className="roll">{d.lines.map((l, i) => <span key={i}>{l}</span>)}</span></span> : null}
+              <small>{s.list ? day(d.when) : KINDS[d.kind]}</small>
+              <Busy />
+            </Link>
+          </ViewTransition>
         ))}
       </main>
+      <Pit items={shown.map((d) => ({ path: d.path, name: d.name, files: d.files, color: color(d), ink: d.kind === 'notebooks' ? '#dff5ea' : '#17181a' }))} />
     </>
   );
 }

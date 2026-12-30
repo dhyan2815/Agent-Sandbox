@@ -3,6 +3,7 @@ import path from 'node:path';
 import hljs from 'highlight.js';
 import { marked } from 'marked';
 import sanitize from 'sanitize-html';
+import { ViewTransition } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Actions from '@/components/Actions';
@@ -67,7 +68,7 @@ function srcdoc(html: string, file: string) {
 function body(d: Item, full: string, ext: string, text: string | undefined) {
   const name = full.split('/').pop()!;
   const url = RAW + enc(full);
-  if (d.thumb && d.path === full) return <Stage src={d.thumb} alt={d.name} dark={d.kind === 'workflows'} />;
+  if (d.thumb && d.path === full) return <Stage src={d.thumb + '#stage'} alt={d.name} dark={d.kind === 'workflows'} />;
   if (/^(png|jpe?g|gif|webp|avif|ico|svg)$/i.test(ext)) return <Stage src={url} alt={name} />;
   if (/^(mp4|webm|mov)$/i.test(ext)) return <video controls src={url} />;
   if (/^(mp3|wav|ogg|m4a)$/i.test(ext)) return <audio controls src={url} />;
@@ -108,6 +109,7 @@ export default async function ItemPage({ params }: { params: Promise<{ path: str
   const styled = text != null && (ext === 'md' || ext === 'html' || ext === 'mmd' || ext === 'ipynb' || !!(d.thumb && d.path === at));
 
   return (
+    <ViewTransition name={`item-${found.id}`} share="sheet" default="none">
     <div className="item">
       <aside style={{ '--c': color, '--k': d.kind === 'notebooks' ? '#dff5ea' : '#17181a' } as React.CSSProperties}>
         <Link href="/" className="back">← All</Link>
@@ -130,5 +132,6 @@ export default async function ItemPage({ params }: { params: Promise<{ path: str
         {styled && <details className="source"><summary>Source</summary>{source(ext, text)}</details>}
       </main>
     </div>
+    </ViewTransition>
   );
 }

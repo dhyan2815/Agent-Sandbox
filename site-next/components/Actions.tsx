@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { zip } from '@/lib/zip';
 
 const RAW = 'https://raw.githubusercontent.com/dhyan2815/Agent-Sandbox/main/';
@@ -20,6 +20,11 @@ type Props = { dir: string; file: string; files: string[]; name: string; text?: 
 
 export default function Actions({ dir, file, files, name, text, editUrl }: Props) {
   const [note, setNote] = useState('');
+  useEffect(() => {
+    if (!note || note === 'Downloading') return;
+    const t = setTimeout(() => setNote(''), 2500);
+    return () => clearTimeout(t);
+  }, [note]);
   const copy = () => navigator.clipboard.writeText(text!).then(() => setNote('Copied ' + file), () => setNote('The browser blocked copying'));
 
   async function download() {
@@ -47,7 +52,7 @@ export default function Actions({ dir, file, files, name, text, editUrl }: Props
       {text != null && <button onClick={copy}>Copy file</button>}
       <button onClick={download}>{files.length > 1 ? `Download all ${files.length} files` : 'Download'}</button>
       <a href={editUrl} target="_blank" rel="noreferrer">Edit on GitHub</a>
-      <span role="status">{note}</span>
+      <span role="status">{note && <span className="toast">{note}</span>}</span>
     </div>
   );
 }
