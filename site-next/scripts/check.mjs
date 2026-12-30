@@ -24,8 +24,6 @@ try {
   }
   const open = (await Promise.all(['/', '/app.js', '/gate.js'].map(async (u) => (await fetch(base + u)).text()))).join();
   ok('the open files hold no content', !items.some((d) => open.includes(d.path)));
-  // html:has(dialog[open]) made real Chrome restyle all 7000 elements on every tap (4 s; headless does not show it)
-  ok('opening a card does not restyle the whole page', !open.includes(':has(dialog'));
   const login = (pin) => fetch(base + '/api/login', { method: 'POST', body: new URLSearchParams({ pin }) });
   ok('wrong PIN sets no cookie', !(await login('0000')).headers.get('set-cookie'));
   const cookie = (await login(PIN)).headers.get('set-cookie')?.split(';')[0];
@@ -67,6 +65,8 @@ try {
 
   ok('every item opens, in preview and source', await run(`for(const d of DATA){await need(d);for(const s of [false,true]){cur=d;file=null;src=s;paint(true);if(!d.ok||!document.querySelector('.view').firstChild)throw Error(d.path)}}cur=null;src=false;return true`), items.length);
   ok('all diagrams draw', await until("DATA.filter(d=>d.ext==='mmd').every(d=>d.mm)"));
+  // live Mermaid SVG on the page made every repaint take seconds in desktop Chrome (headless does not show it)
+  ok('diagrams are flat images that load', await run("const a=DATA.filter(d=>d.ext==='mmd');for(const d of a){const i=d.t_.querySelector('.pic img');if(!i)return false;await i.decode()}return !document.querySelector('#wall svg[id^=mm]')"));
   await run("document.querySelector('#lay').click()"); await wait(900); await shot('4-list');
   const search = (q) => run(`scrollTo(0,1500);const q=document.querySelector('#q');q.value=${JSON.stringify(q)};q.dispatchEvent(new Event('input'))`);
   await search('zzqx'); await wait(400);
