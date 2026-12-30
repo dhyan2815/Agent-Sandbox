@@ -6,7 +6,7 @@ const ICON="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><clipPat
  let awake=false;const face=()=>{const up=awake&&!document.hidden,e=up?"<ellipse cx='24' cy='27' rx='4.2' ry='5.8'/><ellipse cx='40' cy='27' rx='4.2' ry='5.8'/>":"<path d='M18.5 29q5 5 10 0M35.5 29q5 5 10 0' fill='none' stroke='#17181a' stroke-width='3.6' stroke-linecap='round'/>";
   $('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(ICON.replace('<!--eyes-->',e).replaceAll('DY',up?0:7))};document.addEventListener('visibilitychange',face);
  const get=()=>fetch('/data/index.json').then(r=>r.ok?r.json():null);
- function enter(data,fresh){window.DATA=data;window.freshly=fresh;awake=true;face();const s=document.createElement('script');s.src='/app.js';document.body.append(s)}
+ function enter(data,fresh){localStorage.setItem('in','1');window.DATA=data;window.freshly=fresh;awake=true;face();const s=document.createElement('script');s.src='/app.js';document.body.append(s)}
  const cells=n=>$$('.pin i').forEach((c,i)=>{c.classList.toggle('on',i<n);c.classList.toggle('at',i==Math.min(n,3))});
  function ask(){l.innerHTML=`<div class="bk">${Array.from({length:40},(_,i)=>{const x=i%8-3.5,y=(i/8|0)-2;return `<i style="--c:${['#1e3a5f','#1f4e5a','#2b3440','#3a414b','#24496e','#1b4d46','#33415c','#4a5562','#8a6a2f'][i*7%9]};--n:${i*17%40};--fx:${x*60}vw;--fy:${(y||.4)*70}vh;--fr:${x*9}deg"></i>`}).join('')}</div><form><h1>Agent Sandbox <br><span>by Dhyan</span></h1><p>Enter your 4-digit PIN.</p><div class="pin"><i class="at"></i><i></i><i></i><i></i><input inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4-digit PIN"></div><p class="no" role="status"></p></form>`;
   // hover: the tile rings like a Chladni plate. Sand shakes off the moving parts and settles on the still lines, a different figure per tile
@@ -24,4 +24,9 @@ const ICON="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><clipPat
    if(data)return enter(data,true);
    say(r?.status==401?"That PIN isn't right. Try again.":r?.status==429?'Too many tries. Wait a minute.':"Couldn't reach the site. Try again.");if(!calm)$('.pin',l).animate({translate:['0','-10px','9px','-6px','4px','0']},{duration:380,easing:'ease-out'});p.value='';cells(0);p.readOnly=false;
    $('.pin',l)?.classList.remove('busy');busy=false};p.focus()}
- face();get().then(d=>d?enter(d,false):ask(),ask)})();
+ // locked just now: the tiles fly back in
+ const back=()=>{if(!sessionStorage.getItem('locked'))return;sessionStorage.removeItem('locked');if(calm)return;$$('#lock .bk i').forEach(t=>{const v=n=>t.style.getPropertyValue(n);t.animate([{transform:`translate(${v('--fx')},${v('--fy')}) rotate(${v('--fr')})`},{transform:'none'}],{duration:550,delay:v('--n')*9,easing:'cubic-bezier(.1,.5,.5,1)',fill:'backwards'})})};
+ const show=()=>{ask();back()};
+ // a return visit shows the shape of the wall while the cards arrive
+ if(localStorage.getItem('in'))l.innerHTML='<div class="sk">'+'<i></i>'.repeat(12)+'</div>';
+ face();get().then(d=>d?enter(d,false):show(),show)})();
