@@ -4,6 +4,8 @@ The repo's skills, research, visuals, designs, docs, workflows and notebooks, be
 
 ## Run
 
+For local runs, put `SITE_PIN` and `SITE_SECRET` in `site-next/.env.local` (ignored by git). Next.js reads it itself.
+
 ```bash
 npm ci
 SITE_PIN=.... SITE_SECRET=any-long-string npm run dev    # PowerShell: set $env:SITE_PIN and $env:SITE_SECRET first

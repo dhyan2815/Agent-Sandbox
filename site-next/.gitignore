@@ -4,3 +4,5 @@ node_modules/
 public/thumbs/
 next-env.d.ts
 *.tsbuildinfo
+.env*.local
+AGENTS.md
