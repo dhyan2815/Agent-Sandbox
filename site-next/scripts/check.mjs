@@ -24,6 +24,8 @@ try {
   }
   const open = (await Promise.all(['/', '/app.js', '/gate.js'].map(async (u) => (await fetch(base + u)).text()))).join();
   ok('the open files hold no content', !items.some((d) => open.includes(d.path)));
+  // html:has(dialog[open]) made real Chrome restyle all 7000 elements on every tap (4 s; headless does not show it)
+  ok('opening a card does not restyle the whole page', !open.includes(':has(dialog'));
   const login = (pin) => fetch(base + '/api/login', { method: 'POST', body: new URLSearchParams({ pin }) });
   ok('wrong PIN sets no cookie', !(await login('0000')).headers.get('set-cookie'));
   const cookie = (await login(PIN)).headers.get('set-cookie')?.split(';')[0];

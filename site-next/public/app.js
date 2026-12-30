@@ -134,7 +134,7 @@ const seen=t=>{const r=t.getBoundingClientRect();return !t.classList.contains('o
 const origin=d=>via&&pit.home(d)||seen(d.t_)||pit.home(d);let via=false;
 function open(d,push=true,fromPit=false){if(!$("#dlg").open)via=fromPit;last=d;const dir=Math.sign(shown.indexOf(d)-shown.indexOf(cur));cur=d;file=null;src=false;const dl=$('#dlg');if(push)history[dl.open?'replaceState':'pushState'](1,'','#'+encodeURI(d.path));need(d);if(dl.open){const side=()=>$('.side',dl),c=getComputedStyle(side()).backgroundColor,a=document.activeElement?.dataset?.a;paint(true);($(`[data-a=${a}]:enabled`,dl)||$('.view',dl)).focus({preventScroll:true});
  if(!calm)side().animate([{backgroundColor:c},{}],{duration:500,easing:EASE});rise([...side().children],dir*16,0,12);rise([$('.view',dl)],dir*26,0);return}
- trans(origin(d),()=>{peb.style.visibility='';paint(true);dl.showModal();$(".sh",dl).scrollTop=0;rise([...$('.side',dl).children],0,12,8);rise([$('.view',dl)],0,16)})}
+ trans(origin(d),()=>{peb.style.visibility='';paint(true);document.documentElement.classList.add('sheet');dl.showModal();$(".sh",dl).scrollTop=0;rise([...$('.side',dl).children],0,12,8);rise([$('.view',dl)],0,16)})}
 function shut(push=true){const dl=$('#dlg'),d=cur;if(!dl.open)return;if(push){if(history.state)return history.back();history.replaceState(null,'',location.pathname+location.search)}const el=origin(d);if(calm||!document.startViewTransition||!el){dl.close();cur=null;return}const v=document.startViewTransition(()=>{dl.close();el.style.viewTransitionName='sheet'});v.finished.finally(()=>{el.style.viewTransitionName='';if(el==peb)peb.style.visibility=''});cur=null}
 const route=()=>{const p=decodeURI(location.hash.slice(1)),d=DATA.find(x=>x.path==p);d?open(d,false):shut(false)};addEventListener('popstate',route);
 let last;
@@ -212,7 +212,7 @@ document.addEventListener('click',e=>{const T=e.target,b=T.closest('button'),a=T
  if(b.id=='lay'){return swap(b)}
  if(b.id=='dark'){const go=()=>{const k=document.documentElement.classList.toggle('dark');b.textContent=k?'Light':'Dark';if(e.isTrusted)localStorage.setItem('theme',k?'dark':'light')};if(calm||!e.isTrusted||!document.startViewTransition)go();else document.startViewTransition(go);return}if(b.id=='lk')return lock();
  const i=shown.indexOf(cur);switch(D.a){case'close':shut();break;case'prev':open(shown[i-1]);break;case'next':open(shown[i+1]);break;case'src':src=true;paint();break;case'pv':src=false;paint();break;case'copy':copy(whole()||cur.name,'Copied '+full().split('/').pop());break;case'dl':download()}});
-$('#dlg').addEventListener('close',()=>{pit.kick();last?.t_.firstChild.focus({preventScroll:true})});$('#dlg').addEventListener('cancel',e=>{e.preventDefault();shut()});
+$('#dlg').addEventListener('close',()=>{document.documentElement.classList.remove('sheet');pit.kick();last?.t_.firstChild.focus({preventScroll:true})});$('#dlg').addEventListener('cancel',e=>{e.preventDefault();shut()});
 for(const on of ['pointerover','pointerdown','focusin'])wall.addEventListener(on,e=>{const b=e.target.closest?.('[data-i]');if(b)need(DATA[b.dataset.i])});
 // the text of everything, for search by contents, the first time the search box is used
 $('#q').addEventListener('focus',()=>fetch('/data/search.json').then(r=>r.json()).then(a=>{a.forEach((t,i)=>DATA[i].full=t);if(S.q)update()}).catch(()=>{}),{once:true});
