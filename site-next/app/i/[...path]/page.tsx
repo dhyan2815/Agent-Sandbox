@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import hljs from 'highlight.js';
 import { marked } from 'marked';
 import sanitize from 'sanitize-html';
@@ -11,12 +9,11 @@ import Mermaid from '@/components/Mermaid';
 import Stage from '@/components/Stage';
 import StepNav from '@/components/StepNav';
 import { items, pages, type Item } from '@/lib/items';
+import { srcdoc } from '@/lib/srcdoc.mjs';
 import { COLORS, KINDS, PALETTE, day, href, inkOn } from '@/lib/shared';
 
 const RAW = 'https://raw.githubusercontent.com/dhyan2815/Agent-Sandbox/main/';
-const CDN = 'https://cdn.jsdelivr.net/gh/dhyan2815/Agent-Sandbox@main/';
 const EDIT = 'https://github.com/dhyan2815/Agent-Sandbox/edit/main/';
-const HELP = fs.readFileSync(path.join(process.cwd(), 'lib/frame-help.txt'), 'utf8');
 const LANG: Record<string, string> = { excalidraw: 'json', ipynb: 'json', svg: 'xml', html: 'xml', mjs: 'javascript', cjs: 'javascript', js: 'javascript', jsx: 'javascript', tsx: 'typescript', ts: 'typescript', py: 'python', md: 'markdown', sh: 'bash', yml: 'yaml', toml: 'ini' };
 const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
 
@@ -54,15 +51,6 @@ function markdown(raw: string, from: string) {
       img: (tag, a) => ({ tagName: tag, attribs: /^(https?|data):/.test(a.src ?? '') || !a.src ? a : { ...a, src: RAW + enc(resolve(a.src)) } }),
     },
   });
-}
-
-/** an HTML file runs in its own sealed frame; the helper fills in what sealing removes */
-function srcdoc(html: string, file: string) {
-  const near = /(?:src|href|data-composition-src)=["'](?!https?:|data:|blob:|#|\/\/|mailto:|javascript:)[^"']/i.test(html);
-  const gsap = /\bgsap\b/.test(html) && !/<script[^>]+src=[^>]*gsap/i.test(html) ? '<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>' : '';
-  const add = (near ? `<base href="${CDN}${enc(file.replace(/[^/]+$/, ''))}">` : '') + `<script>(${HELP})()</script>` + gsap;
-  const m = html.match(/^(?:\s|<!--[\s\S]*?-->|<!doctype[^>]*>|<(?:html|head)\b(?:"[^"]*"|'[^']*'|[^>"'])*>)*/i)![0];
-  return (/<!doctype/i.test(m) ? '' : '<!doctype html>') + m + add + html.slice(m.length);
 }
 
 function body(d: Item, full: string, ext: string, text: string | undefined) {

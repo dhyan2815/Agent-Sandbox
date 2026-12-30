@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { graph, sketch } from './draw.mjs';
+import { srcdoc } from '../lib/srcdoc.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const OUT = new URL('../', import.meta.url);
@@ -121,7 +122,13 @@ const items = [...skills(), ...documents()];
 const thumbs = new URL('public/thumbs/', OUT);
 fs.rmSync(thumbs, { recursive: true, force: true });
 fs.mkdirSync(thumbs, { recursive: true });
+const previews = new URL('public/previews/', OUT);
+fs.rmSync(previews, { recursive: true, force: true });
+fs.mkdirSync(previews, { recursive: true });
 items.forEach((item, i) => {
+  // cards of HTML pages show the page itself
+  const page = item.kind !== 'skills' && item.path.endsWith('.html') ? Object.values(item.text)[0] : null;
+  if (page) { fs.writeFileSync(new URL(`${i}.html`, previews), srcdoc(page, item.path)); item.preview = `/previews/${i}.html`; }
   item.when = git('log', '-1', '--format=%cI', '--', item.kind === 'skills' ? item.path.replace('SKILL.md', '') : item.path).trim();
   const svg = item.path.endsWith('.svg') ? Object.values(item.text)[0] : item.nodes?.length ? graph(item) : item.el?.length ? sketch(item) : '';
   if (svg) { fs.writeFileSync(new URL(`${i}.svg`, thumbs), svg); item.thumb = `/thumbs/${i}.svg`; }

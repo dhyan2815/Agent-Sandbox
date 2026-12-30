@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import TabIcon from '@/components/TabIcon';
 
 const sans = Bricolage_Grotesque({ subsets: ['latin'], variable: '--sans' });
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--mono', preload: false });
@@ -21,6 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: theme }} />
         {children}
+        <TabIcon />
       </body>
     </html>
   );

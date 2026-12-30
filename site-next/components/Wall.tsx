@@ -3,10 +3,12 @@ import Link, { useLinkStatus } from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDeferredValue, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react';
 import type { Card } from '@/lib/items';
-import { COLORS, KINDS, PALETTE, day, href, inkOn } from '@/lib/shared';
+import { COLORS, KINDS, PALETTE, day, href } from '@/lib/shared';
 import { view } from '@/lib/store';
 import { EASE, calm, rise } from '@/lib/motion';
 import Pit from './Pit';
+import Art, { Mini, Swatches } from './Art';
+import MermaidThumb from './MermaidThumb';
 import ThemeButton from './ThemeButton';
 
 const byName = (a: Card, b: Card) => a.name.localeCompare(b.name);
@@ -78,6 +80,20 @@ export default function Wall({ cards }: { cards: Card[] }) {
     if (img && d.thumb) img.src = d.thumb;
   };
 
+  // the pane beside the list reads about the row you are on
+  const [sel, setSel] = useState('');
+  const hover = useRef(0);
+  const read = (d: Card, wait: number) => { // waiting a moment, so crossing rows on the way to the pane changes nothing
+    clearTimeout(hover.current);
+    if (s.list) hover.current = window.setTimeout(() => setSel(d.path), wait);
+  };
+  const arrows = (e: React.KeyboardEvent<HTMLElement>) => {
+    const step = s.list ? ({ ArrowDown: 'nextElementSibling', ArrowUp: 'previousElementSibling' } as const)[e.key as 'ArrowDown'] : undefined;
+    if (!step) return;
+    e.preventDefault();
+    (e.currentTarget[step] as HTMLElement | null)?.focus();
+  };
+
   const loadText = () => {
     if (!full) fetch('/search.json').then((r) => r.json()).then(setFull, () => {});
   };
@@ -114,6 +130,9 @@ export default function Wall({ cards }: { cards: Card[] }) {
     </button>
   );
 
+  const reading = s.list ? (shown.find((d) => d.path === sel) ?? shown[0]) : undefined;
+  const news = !s.list && s.kind === 'all' && !q ? [...cards].sort(byDate).slice(0, 4) : null;
+
   return (
     <>
       <header className="top">
@@ -142,17 +161,27 @@ export default function Wall({ cards }: { cards: Card[] }) {
         )}
       </header>
       {!shown.length && <p id="none">Nothing matches &quot;{s.q}&quot;.</p>}
+      <div className={s.list ? 'split' : undefined}>
       <main ref={wall} className={s.list ? 'list' : 'wall'}>
+        {news && (
+          <div data-id="fresh" className="fresh">
+            <h1>{cards.length} things you built, saved or figured out.</h1>
+            <ul>{news.map((d) => <li key={d.id}><Link href={href(d.path)} prefetch={false}><span>{d.name}</span><span>{day(d.when)}</span></Link></li>)}</ul>
+          </div>
+        )}
         {shown.map((d) => (
           <ViewTransition key={d.id} name={`item-${d.id}`} share="sheet" default="none">
-            <Link data-id={d.id} href={href(d.path)} prefetch={false} onPointerEnter={(e) => enter(e, d)} onPointerLeave={(e) => leave(e, d)} onPointerDown={() => router.prefetch(href(d.path))}
+            <Link data-id={d.id} href={href(d.path)} prefetch={false} onPointerEnter={(e) => { enter(e, d); read(d, 110); }} onPointerLeave={(e) => { leave(e, d); clearTimeout(hover.current); }}
+              onFocus={() => read(d, 0)} onKeyDown={arrows} aria-current={reading?.path === d.path || undefined} onPointerDown={() => router.prefetch(href(d.path))}
               className={d.lines?.length ? 'card roller' : 'card'} style={{ '--c': color(d), '--k': d.kind === 'notebooks' ? '#dff5ea' : '#17181a' } as React.CSSProperties}>
               {d.fresh && <span className="new">New</span>}
               {!s.list && d.thumb && <span className="pic"><img src={d.thumb} alt="" loading="lazy" decoding="async" /></span>}
-              {!s.list && d.colors?.length ? <span className="sw">{d.colors.map((c) => <i key={c} style={{ background: c, color: inkOn(c) }}><span>{c}</span></i>)}</span> : null}
+              {!s.list && d.preview && <Mini src={d.preview} />}
+              {!s.list && d.code && <span className="pic"><MermaidThumb code={d.code} /></span>}
+              {!s.list && d.colors?.length ? <Swatches colors={d.colors} /> : null}
               {s.list && <i className="dot" />}
               <strong>{mark(d.name)}</strong>
-              {!s.list && <span className="desc">{d.desc}</span>}
+              {!s.list && !d.preview && <span className="desc">{d.desc}</span>}
               {!s.list && d.lines?.length ? <span className={d.kind === 'notebooks' ? 'peek code' : 'peek'}><span className="roll">{d.lines.map((l, i) => <span key={i}>{l}</span>)}</span></span> : null}
               <small>{s.list ? day(d.when) : KINDS[d.kind]}</small>
               <Busy />
@@ -160,6 +189,24 @@ export default function Wall({ cards }: { cards: Card[] }) {
           </ViewTransition>
         ))}
       </main>
+      {reading && (
+        <aside className="read" style={{ '--c': color(reading) } as React.CSSProperties}>
+          <div key={reading.id}>
+            <div className="say">
+              <h2>{reading.name}</h2>
+              <p>{reading.long ?? reading.desc}</p>
+              <dl>
+                <dt>Type</dt><dd>{KINDS[reading.kind]}{reading.kind === 'skills' && `, ${reading.group}`}</dd>
+                <dt>Files</dt><dd>{reading.files}</dd>
+                <dt>Updated</dt><dd>{day(reading.when)}</dd>
+              </dl>
+              <Link className="tool" href={href(reading.path)}>Open</Link>
+            </div>
+            <div className="art"><Art d={reading} /></div>
+          </div>
+        </aside>
+      )}
+      </div>
       <Pit items={shown.map((d) => ({ path: d.path, name: d.name, files: d.files, color: color(d), ink: d.kind === 'notebooks' ? '#dff5ea' : '#17181a' }))} />
     </>
   );

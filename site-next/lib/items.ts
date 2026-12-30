@@ -5,11 +5,12 @@ import path from 'node:path';
 export type Kind = 'skills' | 'research' | 'visuals' | 'designs' | 'docs' | 'workflows' | 'notebooks';
 export type Item = {
   kind: Kind; name: string; desc: string; group: string; path: string; when: string;
-  files: string[]; text: Record<string, string>; colors?: string[]; thumb?: string;
+  files: string[]; text: Record<string, string>; colors?: string[]; thumb?: string; preview?: string;
 };
 export type Card = {
   id: number; kind: Kind; name: string; desc: string; group: string; path: string; when: string;
   files: number; colors?: string[]; thumb?: string; fresh: boolean; lines?: string[];
+  preview?: string; code?: string; long?: string;
 };
 
 export const items: Item[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.content/items.json'), 'utf8'));
@@ -17,7 +18,7 @@ export const items: Item[] = JSON.parse(fs.readFileSync(path.join(process.cwd(),
 const strip = (s: string) => s.replace(/```[\s\S]*?```/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`#>]/g, '').trim().slice(0, 70);
 /** what rolls past inside a card on hover: the headings, or the first lines */
 function lines(d: Item) {
-  if (d.thumb || d.colors?.length || d.path.endsWith('.mmd') || d.files.some((f) => f.endsWith('.html') && d.kind !== 'skills')) return undefined;
+  if (d.thumb || d.colors?.length || d.preview || d.path.endsWith('.mmd')) return undefined;
   let body = d.text[d.path.split('/').pop()!] ?? '';
   body = body.replace(/^---\n[\s\S]*?\n---\n/, '');
   if (d.kind === 'notebooks') {
@@ -31,7 +32,9 @@ function lines(d: Item) {
 const newest = Math.max(...items.map((d) => +new Date(d.when)));
 export const cards: Card[] = items.map((d, id) => ({
   id, kind: d.kind, name: d.name, desc: d.desc.slice(0, 140), group: d.group, path: d.path, when: d.when,
-  files: d.files.length, colors: d.colors, thumb: d.thumb, fresh: newest - +new Date(d.when) < 7 * 864e5, lines: lines(d),
+  files: d.files.length, colors: d.colors, thumb: d.thumb, fresh: newest - +new Date(d.when) < 7 * 864e5, lines: lines(d), preview: d.preview,
+  code: d.path.endsWith('.mmd') ? d.text[d.files[0]]?.replace(/^```\w*\n|\n```\s*$/g, '') : undefined,
+  long: d.desc.length > 140 ? d.desc.slice(0, 600) : undefined,
 }));
 
 /** every file of every item has its own page */
