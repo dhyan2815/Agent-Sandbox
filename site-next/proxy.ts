@@ -3,8 +3,8 @@ import { COOKIE, token } from './lib/auth';
 
 export async function proxy(req: NextRequest) {
   if (req.cookies.get(COOKIE)?.value === (await token())) return NextResponse.next();
-  return NextResponse.redirect(new URL('/login', req.url));
+  return new NextResponse(null, { status: 401 });
 }
 
-// Everything except the app's own code (which holds no content), the icon and the PIN screen.
-export const config = { matcher: ['/((?!_next/static|icon\\.svg|login$|api/login$).*)'] };
+// Closed unless listed: only the app's own code and the lock screen (no content in any of them) are open.
+export const config = { matcher: ['/((?!$|index\\.html$|app\\.js$|gate\\.js$|icon\\.svg$|api/login$).*)'] };

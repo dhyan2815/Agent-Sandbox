@@ -1,8 +1,7 @@
-// Starts the built app and tests the PIN gate, the item count, every page, and the main flows in headless Chrome.
-//   npm run build && npm run check
+// Starts the built app and tests the PIN gate, every item, and the main flows in headless Chrome.
+//   npm run build && npm run check            (add a folder to also save screenshots: node scripts/check.mjs shots)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import { gzipSync } from 'node:zlib';
 import { openTab } from '../../.claude/skills/design-variants/scripts/chrome.mjs';
 
 const PIN = '4821'; // test values for this run only
@@ -13,55 +12,69 @@ const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'star
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = 0;
 const ok = (name, pass, info = '') => { if (!pass) failed++; console.log(pass ? 'ok  ' : 'FAIL', name, info); };
-const items = JSON.parse(fs.readFileSync('.content/items.json', 'utf8'));
-const urls = items.flatMap((d) => (d.kind === 'skills' ? d.files.map((f) => d.path.replace(/[^/]+$/, '') + f) : [d.path]))
-  .map((p) => '/i/' + p.split('/').map(encodeURIComponent).join('/'));
+const items = JSON.parse(fs.readFileSync('public/data/index.json', 'utf8'));
+const shots = process.argv[2];
 let tab;
 
 try {
-  for (let i = 0; i < 100 && !(await fetch(base + '/login').catch(() => null)); i++) await wait(200);
-  for (const u of ['/', '/search.json', urls[0], urls.at(-1), '/thumbs/' + items.findIndex((d) => d.thumb) + '.svg']) {
-    const r = await fetch(base + u, { redirect: 'manual', headers: u === urls[0] ? { rsc: '1' } : {} });
-    ok('blocked without cookie ' + u.slice(0, 50), r.status === 307 && !(await r.text()).includes('SKILL'), r.status);
+  for (let i = 0; i < 100 && !(await fetch(base + '/').catch(() => null)); i++) await wait(200);
+  for (const u of ['/data/index.json', '/data/0.json', '/data/search.json', `/data/${items.length - 1}.json`]) {
+    const r = await fetch(base + u, { redirect: 'manual' });
+    ok('blocked without cookie ' + u, r.status === 401 && !(await r.text()), r.status);
   }
-  const login = (pin) => fetch(base + '/api/login', { method: 'POST', redirect: 'manual', body: new URLSearchParams({ pin }) });
+  const open = (await Promise.all(['/', '/app.js', '/gate.js'].map(async (u) => (await fetch(base + u)).text()))).join();
+  ok('the open files hold no content', !items.some((d) => open.includes(d.path)));
+  const login = (pin) => fetch(base + '/api/login', { method: 'POST', body: new URLSearchParams({ pin }) });
   ok('wrong PIN sets no cookie', !(await login('0000')).headers.get('set-cookie'));
   const cookie = (await login(PIN)).headers.get('set-cookie')?.split(';')[0];
   ok('right PIN sets a cookie', !!cookie);
-  const get = (u) => fetch(base + u, { redirect: 'manual', headers: { cookie } });
-  ok('forged cookie is refused', (await fetch(base + '/', { redirect: 'manual', headers: { cookie: 'gate=nope' } })).status === 307);
-
-  const todo = [...urls], bad = [];
-  await Promise.all(Array.from({ length: 16 }, async () => { for (let u; (u = todo.pop()); ) { const r = await get(u); if (r.status !== 200) bad.push(`${r.status} ${u}`); await r.arrayBuffer(); } }));
-  ok(`every page opens (${urls.length})`, !bad.length, bad.slice(0, 5).join('\n'));
-
-  const home = await (await get('/')).text();
-  let bytes = gzipSync(home).length;
-  for (const m of new Set(home.match(/\/_next\/static\/[^"\\ ]+\.(js|css)/g))) bytes += gzipSync(await (await get(m)).text()).length;
-  console.log(`     ${items.length} items; first load without fonts and images, gzipped: ${(bytes / 1000).toFixed(0)} KB`);
+  ok('forged cookie is refused', (await fetch(base + '/data/index.json', { headers: { cookie: 'gate=nope' } })).status === 401);
+  const bad = [];
+  for (let i = 0; i < items.length; i++) if ((await fetch(`${base}/data/${i}.json`, { headers: { cookie } })).status !== 200) bad.push(i);
+  ok(`every item's content is served (${items.length})`, !bad.length, bad.slice(0, 5).join());
 
   const errors = [];
-  tab = await openTab({ width: 390, height: 800, onEvent: (m, p) => { if (m === 'Runtime.exceptionThrown') errors.push(p.exceptionDetails.exception?.description); if (m === 'Runtime.consoleAPICalled' && p.type === 'error') errors.push(p.args.map((a) => a.value ?? a.description).join(' ')); } });
-  const until = async (test, ms = 15000) => { for (let t = 0; t < ms; t += 100) { if (await tab.run(`return !!(${test})`).catch(() => false)) return true; await wait(100); } return false; };
-  const goto = async (u) => { await tab.cdp('Page.navigate', { url: base + u }); await wait(300); };
-  await goto('/');
-  ok('browser lands on the PIN screen', await until("document.querySelector('.lock input')"));
-  await wait(800);
-  await tab.run("document.querySelector('.lock input').focus()");
-  for (const text of PIN) { await tab.cdp('Input.insertText', { text }); await wait(50); }
-  ok('PIN opens the wall', await until("document.querySelectorAll('.wall .card').length"), await tab.run("return document.querySelectorAll('.card').length"));
-  await wait(1500);
-  const first = await tab.run("return performance.getEntriesByType('resource').concat(performance.getEntriesByType('navigation')).reduce((a,e)=>a+e.transferSize,0)");
-  console.log(`     transferred on the wall, all resources: ${(first / 1000).toFixed(0)} KB`);
-  await tab.run("window.t0=performance.now();document.querySelector('.wall .card').click()");
-  ok('tap opens an item', await until("document.querySelector('.item h1')"), `${(await tab.run('return performance.now()-t0')).toFixed(0)} ms`);
-  await tab.run("document.querySelector('.back').click()");
-  ok('back returns to the wall', await until("document.querySelector('.wall .card')"));
-  const diagram = items.find((d) => d.path.endsWith('.mmd'));
-  if (diagram) {
-    await goto('/i/' + diagram.path.split('/').map(encodeURIComponent).join('/'));
-    ok('mermaid draws', await until("document.querySelector('.mm svg')"), diagram.path);
-  }
+  tab = await openTab({ width: 1440, height: 860, onEvent: (m, p) => { if (m === 'Runtime.exceptionThrown') errors.push(p.exceptionDetails.exception?.description); } });
+  const run = (js) => tab.run(js);
+  const until = async (test, ms = 15000) => { for (let t = 0; t < ms; t += 50) { if (await run(`return !!(${test})`).catch(() => false)) return true; await wait(50); } return false; };
+  const shot = async (n) => shots && fs.writeFileSync(`${shots}/${n}.png`, Buffer.from((await tab.cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+  const type = async (pin) => { for (const text of pin) { await tab.cdp('Input.insertText', { text }); await wait(40); } };
+  const opened = "typeof DATA!=='undefined'&&document.querySelector('#lock').hidden";
+
+  await tab.cdp('Page.navigate', { url: base + '/' });
+  ok('PIN screen shows', await until("document.querySelector('#lock input')"));
+  await wait(600); await shot('1-lock');
+  await type('0000');
+  ok('wrong PIN is refused', await until("document.querySelector('.no').textContent"));
+  await wait(500);
+  await type(PIN);
+  ok('right PIN opens the wall', await until(opened));
+  await wait(2500); await shot('2-wall');
+
+  const tap = await run("const t=performance.now();document.querySelector('#wall .t:not(#fresh) .in').click();return await new Promise(r=>{const f=()=>document.querySelector('#dlg[open] .view')?r(performance.now()-t):requestAnimationFrame(f);f()})");
+  ok('a tap opens the item', tap < 500, `${tap.toFixed(0)} ms`);
+  await wait(1000); await shot('3-item');
+  await run("document.querySelector('[data-a=next]').click()"); await wait(600);
+  ok('Next moves on', await run("return location.hash.length>1"));
+  await run('history.back()');
+  ok('Back closes the item', await until("!document.querySelector('#dlg').open"));
+  await run('history.forward()');
+  ok('Forward opens it again', await until("document.querySelector('#dlg').open"));
+  await run("document.querySelector('[data-a=close]').click()");
+  ok('Close returns to the wall', await until("!document.querySelector('#dlg').open&&!location.hash"));
+
+  ok('every item opens, in preview and source', await run(`for(const d of DATA){await need(d);for(const s of [false,true]){cur=d;file=null;src=s;paint(true);if(!d.ok||!document.querySelector('.view').firstChild)throw Error(d.path)}}cur=null;src=false;return true`), items.length);
+  ok('all diagrams draw', await until("DATA.filter(d=>d.ext==='mmd').every(d=>d.mm)"));
+  await run("document.querySelector('#lay').click()"); await wait(900); await shot('4-list');
+  ok('list view has the reading pane', await run("return !!document.querySelector('#read h2')"));
+  await run("document.querySelector('#lay').click()"); await wait(900);
+  await run("scrollTo(0,document.body.scrollHeight)"); await wait(2500); await shot('5-pit');
+  await tab.cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });
+  await tab.cdp('Page.reload');
+  ok('stays open after a refresh', await until(opened));
+  await wait(1500); await shot('6-phone');
+  await run("document.querySelector('#lk').click()");
+  ok('Lock shows the PIN screen again', await until("document.querySelector('#lock input')"));
   ok('no page errors', !errors.length, errors.slice(0, 3).join('\n'));
 } finally {
   await tab?.close();

@@ -1,6 +1,8 @@
-# Agent Sandbox website (Next.js)
+# Agent Sandbox website
 
 The repo's skills, research, visuals, designs, docs, workflows and notebooks, behind a PIN. Content is read from tracked files at build time, so a push rebuilds it.
+
+The app is one page of plain JavaScript (`public/index.html`, `app.js`, `gate.js`). Next.js checks the PIN (`app/api/login`, `proxy.ts`) and serves the files. `scripts/content.mjs` writes the content to `public/data/`: the card list loads first, and each item's text loads when the pointer or focus reaches it.
 
 ## Run
 

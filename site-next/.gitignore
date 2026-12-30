@@ -1,9 +1,7 @@
 node_modules/
 .next/
-.content/
-public/thumbs/
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
 AGENTS.md
-public/previews/
+public/data/

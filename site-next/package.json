@@ -10,18 +10,13 @@
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
-    "highlight.js": "^11.13.0",
-    "marked": "^18.4.5",
-    "mermaid": "^13.0.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "sanitize-html": "^2.19.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
-    "@types/sanitize-html": "^2.16.2",
     "typescript": "^5.9.3"
   }
 }
