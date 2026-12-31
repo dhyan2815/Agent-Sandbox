@@ -1,10 +1,9 @@
-const ICON="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><clipPath id='c'><rect width='64' height='64' rx='15'/></clipPath><g clip-path='url(#c)'><rect width='64' height='64' fill='#2b2550'/><g transform='translate(0 DY)'><circle cx='32' cy='30' r='21' fill='#ffd84d'/><!--eyes--></g><path d='M0 45C12 37 24 50 38 45S56 39 64 43V64H0Z' fill='#f3e3c3'/><path d='M0 55C16 49 30 60 46 54S60 52 64 53V64H0Z' fill='#dcc190'/></g></svg>";
+const ICON="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#17181a'/><path fill='#f4f4f2' d='M8 28H56V36H52V52H44V36H20V52H12V36H8Z'/><rect x='34' y='12' width='14' height='16' rx='2' fill='ACCENT'/></svg>";
 /* The lock screen. The PIN is checked on the server; content is only served to a browser that passed. */
 (()=>{const $=(q,r=document)=>r.querySelector(q),$$=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,l=$('#lock');
  root.classList.toggle('dark',(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':''))=='dark');
- // tab icon: an idea in the sand. Asleep while the page is locked or out of sight, awake when you are here
- let awake=false;const face=()=>{const up=awake&&!document.hidden,e=up?"<ellipse cx='24' cy='27' rx='4.2' ry='5.8'/><ellipse cx='40' cy='27' rx='4.2' ry='5.8'/>":"<path d='M18.5 29q5 5 10 0M35.5 29q5 5 10 0' fill='none' stroke='#17181a' stroke-width='3.6' stroke-linecap='round'/>";
-  $('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(ICON.replace('<!--eyes-->',e).replaceAll('DY',up?0:7))};document.addEventListener('visibilitychange',face);
+ // tab icon: a workbench. The piece on it is amber while you are here, grey while the page is locked or out of sight
+ let awake=false;const face=()=>$('link[rel=icon]').href='data:image/svg+xml,'+encodeURIComponent(ICON.replace('ACCENT',awake&&!document.hidden?'#e8a33d':'#6b6f76'));document.addEventListener('visibilitychange',face);
  const get=()=>fetch('/data/index.json').then(r=>r.ok?r.json():null);
  function enter(data,fresh){localStorage.setItem('in','1');window.DATA=data;window.freshly=fresh;awake=true;face();const s=document.createElement('script');s.src='/app.js';document.body.append(s)}
  const cells=n=>$$('.pin i').forEach((c,i)=>{c.classList.toggle('on',i<n);c.classList.toggle('at',i==Math.min(n,3))});
