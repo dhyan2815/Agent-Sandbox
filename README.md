@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Status-Experimental-orange?style=flat-square" alt="Status">
 </p>
 
-**Website:** <https://agent-sandbox-site.vercel.app> (PIN protected, source in [`site-next/`](site-next/README.md))
+**Website:** <https://dhyan-agent-workbench.vercel.app> (PIN protected, source in [`site-next/`](site-next/README.md))
 
 ## What is This?
 

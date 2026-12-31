@@ -7,7 +7,7 @@
 | **AuraOne** | Task & Note Management | React, Vite, TypeScript, AI-powered prompts | **High.** Can be upgraded to a full Agentic RAG system. |
 | **SmokeSignal-AI** | Wildfire Detection (CNN) | Python, TensorFlow, Streamlit | **High.** Can add a RAG layer for wildfire policy/prevention. |
 | **Yield Metrics** | Crop Yield Prediction | Python, ML, Streamlit | **High.** Can add RAG for agricultural advice based on yield. |
-| **Agent-Sandbox** | AI Agent Experiments | Python, LangChain | **High.** The perfect place for "Agentic AI" showcases. |
+| **Agent-Workbench** | AI Agent Experiments | Python, LangChain | **High.** The perfect place for "Agentic AI" showcases. |
 | **automation-workflows** | n8n Workflows | n8n, APIs | **Medium.** Can integrate fine-tuned models for specific tasks. |
 
 ## Comparison with 2026 AI/ML Trends
@@ -27,7 +27,7 @@
 ### 3. Agentic AI & MLOps
 - **Trend:** Shift from chatbots to autonomous agents and full-lifecycle MLOps.
 - **Integration Opportunity:**
-    - **Agent-Sandbox:** This should be your flagship "Agentic AI" project. Build a multi-agent system where agents collaborate on complex tasks (e.g., one agent researches, another writes, a third verifies).
+    - **Agent-Workbench:** This should be your flagship "Agentic AI" project. Build a multi-agent system where agents collaborate on complex tasks (e.g., one agent researches, another writes, a third verifies).
     - **SmokeSignal-AI / Yield Metrics:** Implement a full MLOps pipeline (MLflow, Docker, monitoring) for these existing models to show production readiness.
 
 ## Strategic Recommendation

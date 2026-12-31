@@ -118,7 +118,7 @@ This repository is an experimental playground for CLI tools and does not contain
     - Refined `scripts/update-profile-quote.ps1` to exclusively feature tech-motivated quotes by famous tech authors and computer scientists, and fixed encoding/character parsing bugs.
     - Ran the script again, updating the quote to "Write programs to work together. - Doug McIlroy".
 
-- **2026-07-08**: Updated primary Agent Sandbox repository README.
+- **2026-07-08**: Updated primary Agent Workbench repository README.
     - Analyzed recent commit history and directory structure changes across `n8n-workflows/`, `playground/`, `scripts/`, `mcp/`, and multi-root skills (`.claude/skills/` and `.agents/skills/`).
     - Updated `README.md` to document the full inventory of 55 specialized skills across all 5 domains plus Higgsfield AI suites (`higgsfield-generate`, `higgsfield-marketplace-cards`, `higgsfield-product-photoshoot`, `higgsfield-soul-id`, `higgsfield-websites`).
     - Added a clear Directory Structure & Workspace Layout diagram and refreshed Recent Additions and Core Focus Areas.
