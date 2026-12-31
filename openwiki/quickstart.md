@@ -1,4 +1,4 @@
-# Agent Sandbox
+# Agent Workbench
 
 > Experimental CLI tools & AI agents workspace. Tests capabilities of Claude Code, Gemini CLI, Codex CLI, n8n, and integrations for content creation, automation, and AI-assisted development.
 
@@ -24,7 +24,7 @@ A structured playground for experimenting with AI agents and CLI automation tool
 ## Directory Structure
 
 ```
-Agent Sandbox/
+Agent-Workbench/
 ├── .agents/skills/      # Higgsfield AI generation & full-stack web skills (5 skills)
 ├── .claude/skills/      # Modular AI instruction skills across 5 domains (52 skills)
 ├── .codex/              # Codex CLI memory, docs, and rules

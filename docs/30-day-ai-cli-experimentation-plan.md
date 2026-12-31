@@ -1,7 +1,7 @@
 # 30-Day AI CLI Experimentation Plan
 
 > **Objective:** Push minimum **7 commits** to GitHub over 30 days, showcasing experimentation with AI CLI tools based on this repository and current trends.
-> **Repository:** [Agent Sandbox](https://github.com/dhyan2815/agent-sandbox)
+> **Repository:** [Agent Workbench](https://github.com/dhyan2815/Agent-Workbench)
 > **Created:** 2026-05-16
 
 ---

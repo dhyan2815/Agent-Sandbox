@@ -1,6 +1,6 @@
 # Visualizations
 
-This section documents the visual diagrams used throughout the Agent Sandbox repository.
+This section documents the visual diagrams used throughout the Agent Workbench repository.
 
 ## Diagram Types
 

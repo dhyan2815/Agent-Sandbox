@@ -1,5 +1,5 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,REPO='https://github.com/dhyan2815/Agent-Sandbox/edit/main/';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,REPO='https://github.com/dhyan2815/Agent-Workbench/edit/main/';
 const K={skills:'Skills',research:'Research',visuals:'Visuals',designs:'Design systems',docs:'Docs and content',workflows:'Workflows',notebooks:'Notebooks'};
 const PAL=['#bfe3ff','#c9f0c4','#ffc9dc','#d5dade','#ddd0ff','#f3e3c3','#a9ece0'],KC={research:'#ffd84d',docs:'#e4e4e8',visuals:'#fff',designs:'#fff',workflows:'#ff9b7a',notebooks:'#1c2b27'};
 const cnt=(f)=>DATA.filter(f).length,G=[...new Set(DATA.filter(d=>d.kind=='skills').map(d=>d.group))].sort((a,b)=>cnt(d=>d.group==b)-cnt(d=>d.group==a));
@@ -110,7 +110,7 @@ const HELP=()=>{for(const k of ['localStorage','sessionStorage'])try{window[k].l
 let blob;function frame(h){const dir=full().replace(/[^/]+$/,''),near=/(?:src|href|data-composition-src)=["'](?!https?:|data:|blob:|#|\/\/|mailto:|javascript:)[^"']/i.test(h)||/url\(["']?(?!https?:|data:|#|["')])/.test(h);
  const gs=/\bgsap\b/.test(h)&&!/<script[^>]+src=[^>]*gsap/i.test(h)?'<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"><\/script>':'';
  const note=/\bGROUPS\s*=\s*\[\]|\{\{\s*\w+\s*\}\}|__[A-Z_]+_JSON__/.test(h)?'<p class="tpl">This file is a template. A script fills in its blanks later, so some or all of it stays empty here.</p>':'';
- const add=(near?`<base href="https://cdn.jsdelivr.net/gh/dhyan2815/Agent-Sandbox@main/${dir.split('/').map(encodeURIComponent).join('/')}">`:'')+'<style>:where(html,*){scrollbar-width:thin;scrollbar-color:#8b8f97aa transparent}</style><script>('+HELP+')()<\/script>'+gs;
+ const add=(near?`<base href="https://cdn.jsdelivr.net/gh/dhyan2815/Agent-Workbench@main/${dir.split('/').map(encodeURIComponent).join('/')}">`:'')+'<style>:where(html,*){scrollbar-width:thin;scrollbar-color:#8b8f97aa transparent}</style><script>('+HELP+')()<\/script>'+gs;
  // after <head>, else after <html> or the doctype, else first: never inside a comment that comes before them
  const m=h.match(/^(?:\s|<!--[\s\S]*?-->|<!doctype[^>]*>|<(?:html|head)\b(?:"[^"]*"|'[^']*'|[^>"'])*>)*/i),i=m[0].length;
  URL.revokeObjectURL(blob);blob=URL.createObjectURL(new Blob([(/<!doctype/i.test(m[0])?'':'<!doctype html>')+h.slice(0,i)+add+h.slice(i)],{type:'text/html;charset=utf-8'}));
@@ -185,7 +185,7 @@ const peb=$('#peb'),pit=(()=>{const F=$('#pit'),C=$('canvas',F),X=C.getContext('
   state:()=>({n:L.length,raf:!!raf,out:L.filter(b=>b.x<b.r-1||b.x>W-b.r+1||b.y>Hh-b.r+1||!isFinite(b.x+b.y)).length,top:Math.min(...L.map(b=>b.y-b.r)),deep:Math.max(0,...L.flatMap((a,i)=>L.slice(i+1).map(b=>(a.r+b.r-Math.hypot(a.x-b.x,a.y-b.y))/Math.min(a.r,b.r)))),L})}})();
 if(calm)$('[data-p=toss]').hidden=true;
 /* files and downloads, straight from the repo */
-const RAW='https://raw.githubusercontent.com/dhyan2815/Agent-Sandbox/main/',raw=p=>RAW+p.split('/').map(encodeURIComponent).join('/'),IMG=/^(png|jpe?g|gif|webp|avif|ico|svg)$/i,VID=/^(mp4|webm|mov)$/i,AUD=/^(mp3|wav|ogg|m4a)$/i,BIN=/^(woff2?|ttf|otf|zip|gz|pdf|pptx|docx|xlsx|wasm|bin|onnx|glb|pyc)$/i;
+const RAW='https://raw.githubusercontent.com/dhyan2815/Agent-Workbench/main/',raw=p=>RAW+p.split('/').map(encodeURIComponent).join('/'),IMG=/^(png|jpe?g|gif|webp|avif|ico|svg)$/i,VID=/^(mp4|webm|mov)$/i,AUD=/^(mp3|wav|ogg|m4a)$/i,BIN=/^(woff2?|ttf|otf|zip|gz|pdf|pptx|docx|xlsx|wasm|bin|onnx|glb|pyc)$/i;
 async function load(){const d=cur,f=file;try{const q=await fetch(raw(full()));if(!q.ok)throw 0;(d.t??={})[f]=await q.text()}catch{(d.gone??={})[f]=1}if(cur==d&&file==f)paint()}
 function remote(ext){const u=raw(full()),n=E(full().split('/').pop());if(IMG.test(ext))return `<div class="stage"><div class="pz"><img src="${u}" alt="${n}"></div><div class="zm"><button data-z="1.35">Zoom in</button><button data-z=".74">Zoom out</button><button data-z="0">Fit</button></div></div>`;
  if(VID.test(ext))return `<video controls src="${u}" style="width:100%;height:100%;background:#000"></video>`;if(AUD.test(ext))return `<div class="md"><audio controls src="${u}"></audio></div>`;

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Use the `excalidraw-diagram-generator` skill to create visual architecture and workflow diagrams for the Agent Sandbox project, covering both the custom MCP server internals and the cross-tool integration pattern.
+Use the `excalidraw-diagram-generator` skill to create visual architecture and workflow diagrams for the Agent Workbench project, covering both the custom MCP server internals and the cross-tool integration pattern.
 
 ## Skill Review
 
@@ -41,7 +41,7 @@ The `excalidraw-diagram-generator` skill supports 9 diagram types (flowchart, re
 - **Claude Code** (blue) — primary agentic interface for skills, memory, and code generation
 - **Gemini CLI** (green) — headless automation and batch summarization
 - **Custom MCP Server** (purple) — shared context layer for both CLIs via stdio
-- **Agent Sandbox Repo** (yellow) — central repository with skills, docs, workflows, and memory files
+- **Agent Workbench Repo** (yellow) — central repository with skills, docs, workflows, and memory files
 - **n8n Workflows** (red) — webhook and chatbot automations
 - **GitHub** (gray) — remote origin for version control
 

@@ -1,4 +1,4 @@
-# Agent Sandbox website
+# Agent Workbench website
 
 The repo's skills, research, visuals, designs, docs, workflows and notebooks, behind a PIN. Content is read from tracked files at build time, so a push rebuilds it.
 
