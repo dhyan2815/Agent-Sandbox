@@ -1,5 +1,5 @@
 {
-  "name": "agent-sandbox-site",
+  "name": "agent-workbench-site",
   "private": true,
   "type": "module",
   "scripts": {

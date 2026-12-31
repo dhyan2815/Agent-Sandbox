@@ -11,7 +11,7 @@ Enhance the `graphic-designer` skill by introducing a new vector-based graphic o
 ## Verification & Testing
 A sample post outlining the "3 Pillars of Modern Agentic Workflows" was tested against the SVG generator specification. 
 
-The resulting file was saved at [day14-sample-graphic.svg](file:///c:/Users/dhyan/Documents/DP%20Code's/AI/Agent%20Sandbox/visuals/day14-sample-graphic.svg).
+The resulting file was saved at [day14-sample-graphic.svg](file:///c:/Users/dhyan/Documents/DP%20Code's/AI/Agent%20Workbench/visuals/day14-sample-graphic.svg).
 
 ### Features of generated SVG:
 - **Responsive viewport** (`1200x1400` viewBox) for crisp layout on mobile and desktop.

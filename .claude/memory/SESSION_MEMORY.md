@@ -33,7 +33,7 @@
 ## 2. Repository Overview
 
 **Repository Name**: Agent Workbench
-**Path**: `C:\Users\dhyan\Documents\DP Code's\AI\Agent Sandbox`
+**Path**: `C:\Users\dhyan\Documents\DP Code's\AI\Agent Workbench`
 **GitHub**: https://github.com/dhyan2815/Agent-Workbench
 
 ### Purpose

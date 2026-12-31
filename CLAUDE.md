@@ -30,7 +30,7 @@ The repository currently contains no source files. When code is added, consider 
 - Design choices are logged in `hyper-rag/docs/DECISIONS.md`; never commit `hyper-rag/data/` or `.env` or `hyper-rag/web/dist/`.
 
 ## site-next/ (website on Vercel)
-- Live at https://agent-sandbox-site.vercel.app. Next.js; shows the repo's content behind a PIN; see `site-next/README.md`.
+- Live at https://dhyan-agent-workbench.vercel.app. Next.js; shows the repo's content behind a PIN; see `site-next/README.md`.
 - **Build and check** (inside `site-next/`): `npm ci && npm run build && npm run check`. Pushing to main deploys it.
 - Never commit the PIN or `.env.local`.
 

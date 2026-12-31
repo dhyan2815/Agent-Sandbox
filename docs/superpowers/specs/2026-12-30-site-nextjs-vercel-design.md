@@ -1,4 +1,4 @@
-# Agent Sandbox site: Next.js on Vercel
+# Agent Workbench site: Next.js on Vercel
 
 ## Why
 The GitHub Pages site is laggy and taps respond late, mostly on interaction. Move to a proper stack on Vercel that can keep growing.

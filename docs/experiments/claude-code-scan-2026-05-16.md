@@ -8,9 +8,9 @@
 
 ## Repository Overview
 
-**Name:** Agent Sandbox
+**Name:** Agent Workbench
 **Type:** Experimental playground for AI CLI tools
-**Location:** `C:\Users\dhyan\Documents\DP Code's\AI\Agent Sandbox`
+**Location:** `C:\Users\dhyan\Documents\DP Code's\AI\Agent Workbench`
 
 ---
 
