@@ -48,7 +48,7 @@ Add a LinkedIn Comment Generator skill to generate authentic, non-generic Linked
 ## Session - 2026-04-17
 
 ### User Request
-Set up comprehensive memory system, documentation structure, and coding standards for the Agent Sandbox project.
+Set up comprehensive memory system, documentation structure, and coding standards for the Agent Workbench project.
 
 ### Actions Taken
 - Created `.claude/memory/` directory with:

@@ -300,7 +300,7 @@ After setting up context, confirm:
 - [ ] Agent references actual project files and APIs (not hallucinated ones)
 - [ ] Context is refreshed when switching between major tasks
 
-## Applying This in Agent Sandbox
+## Applying This in Agent Workbench
 
 This repo is a skills/content/workflow playground with no `src/` tree. When using this skill here:
 

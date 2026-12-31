@@ -1,7 +1,7 @@
 # Custom MCP Server Specification: Agent Memory & Reflection MCP
 
 ## 1. Overview
-The "Agent Memory & Reflection MCP" is a custom Model Context Protocol (MCP) server designed specifically for the Agent Sandbox repository. Its primary purpose is to provide a structured, robust interface for AI CLI tools (like Claude Code, Gemini CLI, Codex CLI) to read, write, update, and search the repository's file-based memory system without needing to perform manual markdown file parsing and text manipulation.
+The "Agent Memory & Reflection MCP" is a custom Model Context Protocol (MCP) server designed specifically for the Agent Workbench repository. Its primary purpose is to provide a structured, robust interface for AI CLI tools (like Claude Code, Gemini CLI, Codex CLI) to read, write, update, and search the repository's file-based memory system without needing to perform manual markdown file parsing and text manipulation.
 
 ## 2. Motivation
 Currently, AI tools operating in this sandbox maintain long-term memory and context by appending text to markdown files like `GEMINI.md`, `MEMORY.md`, and session logs in `.claude/memory/`. 

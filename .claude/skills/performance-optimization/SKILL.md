@@ -358,7 +358,7 @@ After any performance-related change:
 - [ ] Performance budget passes in CI (if configured)
 - [ ] Existing tests still pass (optimization didn't break behavior)
 
-## Applying This in Agent Sandbox
+## Applying This in Agent Workbench
 
 This repo has no app to profile, so treat the sections above as reference for any web or backend code you add here:
 

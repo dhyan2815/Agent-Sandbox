@@ -1,6 +1,6 @@
 # Skills System
 
-The Agent Sandbox features a comprehensive skills system with 57 specialized AI instruction modules organized into 5 core categories. Skills are stored in `.claude/skills/` (52 skills) and `.agents/skills/` (5 Higgsfield AI skills) directories and can be invoked via `/skill-name` or through agent CLI tools.
+The Agent Workbench features a comprehensive skills system with 57 specialized AI instruction modules organized into 5 core categories. Skills are stored in `.claude/skills/` (52 skills) and `.agents/skills/` (5 Higgsfield AI skills) directories and can be invoked via `/skill-name` or through agent CLI tools.
 
 Each skill contains specialized workflows, prompts, and references for specific tasks, enabling rapid prototyping and consistent output quality across different domains.
 
