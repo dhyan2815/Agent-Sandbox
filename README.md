@@ -37,7 +37,7 @@ A structured playground for experimenting with AI agents and CLI automation tool
 ## Directory Structure & Workspace Layout
 
 ```
-agent-workbench/
+Agent-Workbench/
 ├── .agents/skills/      # Higgsfield AI, HyperFrames video & design skills (27 skills)
 ├── .claude/skills/      # Modular AI instruction skills (54 own; 22 symlinked from .agents)
 ├── .codex/ .opencode/   # Codex CLI & OpenCode configuration

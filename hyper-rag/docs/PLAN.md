@@ -1,7 +1,7 @@
 # Hyper-RAG build plan
 
 Agentic RAG over document collections, with citations and a measured evaluation.
-Lives in `hyper-rag/` inside the agent-workbench repo; Python package `hyper_rag`.
+Lives in `hyper-rag/` inside the Agent-Workbench repo; Python package `hyper_rag`.
 
 ## Shape of the system
 
@@ -82,6 +82,6 @@ Runs that could not finish are reported as such, not filled in.
 | 7. README | Done |
 | 8. Web UI and deployment | UI done; not deployed |
 
-Not built as originally planned: the project lives in a folder of the agent-workbench
+Not built as originally planned: the project lives in a folder of the Agent-Workbench
 repository instead of its own repository, and the Gemini provider is untested against the
 live API.

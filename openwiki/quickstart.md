@@ -24,7 +24,7 @@ A structured playground for experimenting with AI agents and CLI automation tool
 ## Directory Structure
 
 ```
-agent-workbench/
+Agent-Workbench/
 ├── .agents/skills/      # Higgsfield AI generation & full-stack web skills (5 skills)
 ├── .claude/skills/      # Modular AI instruction skills across 5 domains (52 skills)
 ├── .codex/              # Codex CLI memory, docs, and rules

@@ -34,7 +34,7 @@
 
 **Repository Name**: Agent Workbench
 **Path**: `C:\Users\dhyan\Documents\DP Code's\AI\Agent Sandbox`
-**GitHub**: https://github.com/dhyan2815/agent-workbench
+**GitHub**: https://github.com/dhyan2815/Agent-Workbench
 
 ### Purpose
 An experimental sandbox for CLI-based tools, AI agents, and workflow automations. The repository explores the intersection of AI and command-line interfaces with a focus on:

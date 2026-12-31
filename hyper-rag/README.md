@@ -1,6 +1,6 @@
 # Hyper-RAG
 
-[![hyper-rag CI](https://github.com/dhyan2815/agent-workbench/actions/workflows/hyper-rag-ci.yml/badge.svg)](https://github.com/dhyan2815/agent-workbench/actions/workflows/hyper-rag-ci.yml)
+[![hyper-rag CI](https://github.com/dhyan2815/Agent-Workbench/actions/workflows/hyper-rag-ci.yml/badge.svg)](https://github.com/dhyan2815/Agent-Workbench/actions/workflows/hyper-rag-ci.yml)
 
 Upload your own documents (PDF, Word, PowerPoint, Excel, images, text) and ask questions
 about them. Answers cite the page they came from, the system declines when the documents do
