@@ -107,6 +107,7 @@ Skills are modular AI instruction sets stored in [`.claude/skills/`](./.claude/s
 
 | Skill | Function |
 |-------|----------|
+| `notion-skills` | Collection of 24 writing, research, meeting and planning skills for Notion |
 | `visual-explainer` | HTML diagrams, slides, diff/plan reviews, data tables |
 | `skills-mcp-builder` | Build MCP servers ([reference](https://modelcontextprotocol.io/)) |
 | `skills-md-to-pdf-converter` | Markdown → PDF reports |

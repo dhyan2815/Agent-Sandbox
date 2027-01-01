@@ -1,0 +1,6 @@
+{
+  "name": "notion-skills",
+  "displayName": "Notion Skills",
+  "version": "1.0.0",
+  "description": "24 writing, research, meeting and planning skills adapted from the first page of Notion's AI Skills catalog. They work with the Notion MCP connector or on pasted text."
+}
